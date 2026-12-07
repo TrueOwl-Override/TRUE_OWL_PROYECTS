@@ -43,6 +43,7 @@ Running it with no arguments shows the banner and the help panel.
 | 🎯 | `-t` · `--target` | Sets the target (default: `scanme.nmap.org`) |
 | 🧩 | `-m` · `--module` | Selects the module to run |
 | 📋 | `-lsm` · `--list-modules` | Lists every available module |
+| 🔊 | `-v` · `--verbose` | Turns on verbose output |
 
 ## 🧩 Modules
 

@@ -205,7 +205,7 @@ while [[ $# -gt 0 ]]; do
     -t|--target) regexTargetValidation "$2"; shift;;
     -m|--module)
         case "$2" in
-          ports|ip|web_status|fuzz|all) module="$2"; shift;;
+          ports|ip|web_status|fuzz|all) module="$2";;
           *) 
               allTimeBanner
               echo -e "${redColour}╭────────────────╮${endColour}"
@@ -218,6 +218,7 @@ while [[ $# -gt 0 ]]; do
         esac
         shift
       ;;
+    -v|--verbose) verbose=true; shift;;
     *)
         allTimeBanner
         echo -e "${redColour}╭───────────────────────────────────────╮${endColour}"
