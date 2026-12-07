@@ -219,7 +219,7 @@ while [[ $# -gt 0 ]]; do
         esac
         shift
       ;;
-    -v|--verbose) verbose=true; shift;;
+    -v|--verbose) verbose=true;;
     *)
         allTimeBanner
         echo -e "${redColour}╭───────────────────────────────────────╮${endColour}"
