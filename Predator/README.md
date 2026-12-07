@@ -22,7 +22,7 @@
 │ [ -h or --help ] Helps you get the help panel          │
 │ [ -t or --target ] Helps you select a target           │
 │ [ -m or --module ] Helps you select a module           │
-│ [ -v or --verbose ] Helps you select a module          │
+│ [ -v or --verbose ] Helps you change verbose to true   │
 │ [ -lsm or --list-modules ] Helps you list all modules  │
 └────────────────────────────────────────────────────────┘
 ```

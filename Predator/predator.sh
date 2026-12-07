@@ -88,7 +88,7 @@ helpPanel(){
   echo -e "${yellowColour}│${endColour} ${blueColour}[ -h or --help ]${endColour} ${whiteColour}Helps you get the help panel${endColour} ${yellowColour}         │${endColour}"
   echo -e "${yellowColour}│${endColour} ${lighterblueColour}[ -t or --target ]${endColour} ${whiteColour}Helps you select a target${endColour} ${yellowColour}          │${endColour}"
   echo -e "${yellowColour}│${endColour} ${blueColour}[ -m or --module ]${endColour} ${whiteColour}Helps you select a module${endColour} ${yellowColour}          │${endColour}"
-  echo -e "${yellowColour}│${endColour} ${blueColour}[ -v or --verbose ]${endColour} ${whiteColour}Helps you select a module${endColour} ${yellowColour}         │${endColour}"
+  echo -e "${yellowColour}│${endColour} ${blueColour}[ -v or --verbose ]${endColour} ${whiteColour}Helps you change verbose to true${endColour} ${yellowColour}  │${endColour}"
   echo -e "${yellowColour}│${endColour} ${lighterblueColour}[ -lsm or --list-modules ]${endColour} ${whiteColour}Helps you list all modules${endColour} ${yellowColour} │${endColour}"
   sleep 0.05
   echo -e "${yellowColour}└────────────────────────────────────────────────────────┘${endColour}"
