@@ -13,11 +13,6 @@ orangeColour="\e[38;2;250;130;0m"
 yellowColour="\e[38;2;255;255;0m"
 endColour="\e[0m"
 
-#----------#
-# Declares #
-#----------#
-
-declare -A TurnedOFF
 
 #------------------#
 # Global Variables #
@@ -26,21 +21,20 @@ declare -A TurnedOFF
 target="scanme.nmap.org"
 module="all"
 verbose=false
-services="FTP,SSH,SMTP,DNS,HTTP,HTTPS,MySQL,PostgreSQL,Redis,MongoDB"
 
 #-----------------#
 # All Time Banner #
 #-----------------#
 
 allTimeBanner(){
-  echo -e "\n${yellowColour}╭──────────────╮${endColour}"
+  echo -e "\n${yellowColour}╭────────────────────╮${endColour}"
   sleep 0.05
-  echo -e "${yellowColour}│  PREDATOR_I  │${endColour}"
+  echo -e "${yellowColour}│     PREDATOR_I     │${endColour}"
   sleep 0.05
-  echo -e "${yellowColour}╰──────────────╯${endColour}"
+  echo -e "${yellowColour}╰────────────────────╯${endColour}"
   sleep 0.05
   echo -e "${whiteColour}╔════════════════════╗
-║  ⠀⠀⠀⠀⢀⣀⣤⣤⣤⣤⣄⡀⠀⠀⠀   ║⠀
+║  ⠀⠀⠀⠀⢀⣀⣤⣤⣤⣤⣄⡀⠀⠀⠀   ║
 ║  ⠀⢀⣤⣾⣿⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀  ║
 ║  ⢠⣾⣿⢛⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀  ║
 ║  ⣾⣯⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧  ║
@@ -59,35 +53,56 @@ allTimeBanner(){
 #------------------------#
 
 helpPanel(){
-  echo -e "${redColour}╭─────────────────────────────────╮${endColour}"
-  sleep 0.05
-  echo -e "${redColour}│ This Script Requieres Arguments │${endColour}"
-  sleep 0.05
-  echo -e "${redColour}╰─────────────────────────────────╯${endColour}"
-  sleep 0.05
-  
   echo -e "${yellowColour}┌──────────────┐${endColour}"
   sleep 0.05
   echo -e "${yellowColour}│  Help Panel  │${endColour}"
   sleep 0.05
-  echo -e "${yellowColour}├──────────────┴────────────────────────────────┐${endColour}"
+  echo -e "${yellowColour}├──────────────┴─────────────────────────────────────────┐${endColour}"
   sleep 0.05
-  echo -e "${yellowColour}│${endColour} ${blueColour}[ -h or --help ]${endColour} ${whiteColour}Helps you get the help panel${endColour} ${yellowColour}│${endColour}"
-  echo -e "${yellowColour}│${endColour} ${lighterblueColour}[ -t or --target ]${endColour} ${whiteColour}Helps you select a target${endColour} ${yellowColour} │${endColour}"
-  echo -e "${yellowColour}│${endColour} ${blueColour}[ -m or --module ]${endColour} ${whiteColour}Helps you select a module${endColour} ${yellowColour} │${endColour}"
+  echo -e "${yellowColour}│${endColour} ${blueColour}[ -h or --help ]${endColour} ${whiteColour}Helps you get the help panel${endColour} ${yellowColour}         │${endColour}"
+  echo -e "${yellowColour}│${endColour} ${lighterblueColour}[ -t or --target ]${endColour} ${whiteColour}Helps you select a target${endColour} ${yellowColour}          │${endColour}"
+  echo -e "${yellowColour}│${endColour} ${blueColour}[ -m or --module ]${endColour} ${whiteColour}Helps you select a module${endColour} ${yellowColour}          │${endColour}"
+  echo -e "${yellowColour}│${endColour} ${lighterblueColour}[ -lsm or --list-modules ]${endColour} ${whiteColour}Helps you list all modules${endColour} ${yellowColour} │${endColour}"
   sleep 0.05
-  echo -e "${yellowColour}└───────────────────────────────────────────────┘${endColour}"
+  echo -e "${yellowColour}└────────────────────────────────────────────────────────┘${endColour}"
   sleep 0.05
 
   echo -e "${yellowColour}┌─────────┐${endColour}"
   sleep 0.05
   echo -e "${yellowColour}│  USAGE  │${endColour}"
   sleep 0.05
-  echo -e "${yellowColour}├─────────┴───────────────────────────────────────────────┐${endColour}"
+  echo -e "${yellowColour}├─────────┴─────────────────────────────────────────────────┐${endColour}"
   sleep 0.05
-  echo -e "${yellowColour}│ ${whiteColour}USAGE: $0 --target www.google.com --module all${endColour} ${yellowColour}│${endColour}"
+  echo -e "${yellowColour}│ ${whiteColour}USAGE: ./predator.sh --target www.google.com --module all${endColour} ${yellowColour}│${endColour}"
   sleep 0.05
-  echo -e "${yellowColour}└─────────────────────────────────────────────────────────┘\n${endColour}"
+  echo -e "${yellowColour}└───────────────────────────────────────────────────────────┘\n${endColour}"
+  exit 0
+}
+
+#------------------#
+# List All Modules #
+#------------------#
+
+listAllModules(){
+  allTimeBanner
+  echo -e "${yellowColour}┌───────────────┐${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│  ALL MODULES  │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}├───────────────┤${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│${endColour} ${blueColour}>${endColour} ports ${yellowColour}      │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│${endColour} ${lighterblueColour}>${endColour} ip ${yellowColour}         │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│${endColour} ${blueColour}>${endColour} web_status ${yellowColour} │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│${endColour} ${lighterblueColour}>${endColour} fuzz ${yellowColour}       │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│${endColour} ${blueColour}>${endColour} all ${yellowColour}        │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}└───────────────┘\n${endColour}"
+  exit 0
 
 }
 
@@ -97,15 +112,15 @@ helpPanel(){
 
 webTargetValidation(){
   target="$1"
-  if ping -c1 $target &>/dev/null; then
+  if ping -c1 -W1 $target &>/dev/null; then
     :
   else
     allTimeBanner
-    echo -e "${redColour}╭───────────────────────────────╮${endColour}"
+    echo -e "${redColour}╭────────────────────────────────╮${endColour}"
     sleep 0.05
-    echo -e "${redColour}│ Specified Target Doesnt Exist │${endColour}"
+    echo -e "${redColour}│ Specified Target Doesn't Exist │${endColour}"
     sleep 0.05
-    echo -e "${redColour}╰───────────────────────────────╯${endColour}\n"
+    echo -e "${redColour}╰────────────────────────────────╯${endColour}\n"
     exit 1
   fi
 }
@@ -140,6 +155,56 @@ regexTargetValidation(){
   fi
 }
 
+#---------------------------#
+# If there are no arguments #
+#---------------------------#
+
+[[ $# -lt 1 ]] && allTimeBanner && { 
+  echo -e "${redColour}╭─────────────────────────────────╮${endColour}"
+  sleep 0.05
+  echo -e "${redColour}│ This Script Requires Arguments  │${endColour}"
+  sleep 0.05
+  echo -e "${redColour}╰─────────────────────────────────╯${endColour}"
+  sleep 0.05;
+}  && helpPanel
+
+#------------------------------------#
+# WHILE Arguments Are More Than None #
+#------------------------------------#
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -h|--help) allTimeBanner && helpPanel;shift;;
+    -lsm|--list-modules) listAllModules; shift;;
+    -t|--target) regexTargetValidation "$2"; shift;;
+    -m|--module)
+        case "$2" in
+          ports|ip|web_status|fuzz|all) module="$2"; shift;;
+          *) 
+              allTimeBanner
+              echo -e "${redColour}╭────────────────╮${endColour}"
+              sleep 0.05
+              echo -e "${redColour}│ Invalid Module │${endColour}"
+              sleep 0.05
+              echo -e "${redColour}╰────────────────╯${endColour}\n"
+              exit 1
+            ;;
+        esac
+        shift
+      ;;
+    *)
+        allTimeBanner
+        echo -e "${redColour}╭───────────────────────────────────────╮${endColour}"
+        sleep 0.05
+        echo -e "${redColour}│ You Got One Or More Invalid Arguments │${endColour}"
+        sleep 0.05
+        echo -e "${redColour}╰───────────────────────────────────────╯${endColour}\n"
+        exit 1
+      ;;
+  esac
+  shift
+done
+
 #-----------------------------#
 # Target Verification Message #
 #-----------------------------#
@@ -158,47 +223,6 @@ verificatedMessage(){
     echo -e "${pinkColour}└┘${endColour}"
   fi
 }
-
-#---------------------------#
-# If there are no arguments #
-#---------------------------#
-
-[[ $# -lt 1 ]] && allTimeBanner && helpPanel && exit 1
-
-#------------------------------------#
-# WHILE Arguments Are More Than None #
-#------------------------------------#
-
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-    -h|--help) allTimeBanner && helpPanel;shift;;
-    -t|--target) regexTargetValidation "$2"; shift;;
-    -m|--module)
-        case "${2:-"all"}" in
-          port|ip|web_status|all) module="$3";;
-          *) 
-              allTimeBanner
-              echo -e "${redColour}╭────────────────╮${endColour}"
-              sleep 0.05
-              echo -e "${redColour}│ Invalid Module │${endColour}"
-              sleep 0.05
-              echo -e "${redColour}╰────────────────╯${endColour}\n"
-              exit 1
-            ;;
-        esac
-      ;;
-    *)
-        allTimeBanner
-        echo -e "${redColour}╭───────────────────────────────────────╮${endColour}"
-        sleep 0.05
-        echo -e "${redColour}│ You Got One Or More Invalid Arguments │${endColour}"
-        sleep 0.05
-        echo -e "${redColour}╰───────────────────────────────────────╯${endColour}\n"
-        exit 1
-      ;;
-  esac
-  shift
-done
 
 #--------------#
 # Info Message #

@@ -4,7 +4,7 @@
 
 **A Bash recon script: validates a target with regex and ping, then runs scans by module, all with a colored terminal UI.**
 
-![Language](https://img.shields.io/badge/language-bash-2ea44f?style=for-the-badge) ![Modules](https://img.shields.io/badge/modules-4-0969da?style=for-the-badge) ![Status](https://img.shields.io/badge/status-in%20progress-8250df?style=for-the-badge)
+![Language](https://img.shields.io/badge/language-bash-2ea44f?style=for-the-badge) ![Modules](https://img.shields.io/badge/modules-5-0969da?style=for-the-badge) ![Status](https://img.shields.io/badge/status-in%20progress-8250df?style=for-the-badge)
 
 </div>
 
@@ -13,16 +13,17 @@
 ## 🖥️ Preview
 
 ```
-╭──────────────╮
-│  PREDATOR_I  │
-╰──────────────╯
+╭────────────────────╮
+│     PREDATOR_I     │
+╰────────────────────╯
 ┌──────────────┐
 │  Help Panel  │
-├──────────────┴────────────────────────────────┐
-│ [ -h or --help ] Helps you get the help panel │
-│ [ -t or --target ] Helps you select a target  │
-│ [ -m or --module ] Helps you select a module  │
-└───────────────────────────────────────────────┘
+├──────────────┴─────────────────────────────────────────┐
+│ [ -h or --help ] Helps you get the help panel          │
+│ [ -t or --target ] Helps you select a target           │
+│ [ -m or --module ] Helps you select a module           │
+│ [ -lsm or --list-modules ] Helps you list all modules  │
+└────────────────────────────────────────────────────────┘
 ```
 
 ## 🚀 Usage
@@ -41,14 +42,16 @@ Running it with no arguments shows the banner and the help panel.
 | ❓ | `-h` · `--help` | Shows the banner and the help panel |
 | 🎯 | `-t` · `--target` | Sets the target (default: `scanme.nmap.org`) |
 | 🧩 | `-m` · `--module` | Selects the module to run |
+| 📋 | `-lsm` · `--list-modules` | Lists every available module |
 
 ## 🧩 Modules
 
 | | Module | What it covers |
 |:-:|:--|:--|
-| 🔌 | `port` | Port scan |
+| 🔌 | `ports` | Port scan |
 | 🌐 | `ip` | IP / DNS resolution |
 | 📡 | `web_status` | Web status of the target |
+| 🔎 | `fuzz` | Web fuzzing with a wordlist |
 | 🧠 | `all` | Every module (default) |
 
 ## 🛡️ Target validation
