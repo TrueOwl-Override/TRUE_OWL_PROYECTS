@@ -1,0 +1,207 @@
+#!/usr/bin/env bash
+
+#---------#
+# Colours #
+#---------#
+
+whiteColour="\e[38;2;255;255;255m"
+redColour="\e[38;2;255;0;0m"
+pinkColour="\e[38;2;255;0;130m"
+blueColour="\e[38;2;0;150;255m"
+lighterblueColour="\e[38;2;0;200;255m"
+orangeColour="\e[38;2;250;130;0m"
+yellowColour="\e[38;2;255;255;0m"
+endColour="\e[0m"
+
+#----------#
+# Declares #
+#----------#
+
+declare -A TurnedOFF
+
+#------------------#
+# Global Variables #
+#------------------#
+
+target="scanme.nmap.org"
+module="all"
+verbose=false
+services="FTP,SSH,SMTP,DNS,HTTP,HTTPS,MySQL,PostgreSQL,Redis,MongoDB"
+
+#-----------------#
+# All Time Banner #
+#-----------------#
+
+allTimeBanner(){
+  echo -e "\n${yellowColour}╭──────────────╮${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│  PREDATOR_I  │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}╰──────────────╯${endColour}"
+  sleep 0.05
+  echo -e "${whiteColour}╔════════════════════╗
+║  ⠀⠀⠀⠀⢀⣀⣤⣤⣤⣤⣄⡀⠀⠀⠀   ║⠀
+║  ⠀⢀⣤⣾⣿⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀  ║
+║  ⢠⣾⣿⢛⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀  ║
+║  ⣾⣯⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧  ║
+║  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿  ║
+║  ⣿⡿⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠻⢿⡵  ║
+║  ⢸⡇⠀⠀⠉⠛⠛⣿⣿⠛⠛⠉⠀⠀⣿⡇  ║
+║  ⢸⣿⣀⠀⢀⣠⣴⡇⠹⣦⣄⡀⠀⣠⣿⡇  ║
+║  ⠈⠻⠿⠿⣟⣿⣿⣦⣤⣼⣿⣿⠿⠿⠟⠀  ║
+║  ⠀⠀⠀⠀⠸⡿⣿⣿⢿⡿⢿⠇⠀⠀⠀⠀  ║
+║  ⠀⠀⠀⠀⠀⠀⠈⠁⠈⠁⠀⠀⠀⠀⠀⠀  ║
+╚════════════════════╝${endColour}"
+}
+
+#------------------------#
+# Message and Help Panel #
+#------------------------#
+
+helpPanel(){
+  echo -e "${redColour}╭─────────────────────────────────╮${endColour}"
+  sleep 0.05
+  echo -e "${redColour}│ This Script Requieres Arguments │${endColour}"
+  sleep 0.05
+  echo -e "${redColour}╰─────────────────────────────────╯${endColour}"
+  sleep 0.05
+  
+  echo -e "${yellowColour}┌──────────────┐${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│  Help Panel  │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}├──────────────┴────────────────────────────────┐${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│${endColour} ${blueColour}[ -h or --help ]${endColour} ${whiteColour}Helps you get the help panel${endColour} ${yellowColour}│${endColour}"
+  echo -e "${yellowColour}│${endColour} ${lighterblueColour}[ -t or --target ]${endColour} ${whiteColour}Helps you select a target${endColour} ${yellowColour} │${endColour}"
+  echo -e "${yellowColour}│${endColour} ${blueColour}[ -m or --module ]${endColour} ${whiteColour}Helps you select a module${endColour} ${yellowColour} │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}└───────────────────────────────────────────────┘${endColour}"
+  sleep 0.05
+
+  echo -e "${yellowColour}┌─────────┐${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│  USAGE  │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}├─────────┴───────────────────────────────────────────────┐${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│ ${whiteColour}USAGE: $0 --target www.google.com --module all${endColour} ${yellowColour}│${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}└─────────────────────────────────────────────────────────┘\n${endColour}"
+
+}
+
+#-----------------------#
+# Web TARGET Validation #
+#-----------------------#
+
+webTargetValidation(){
+  target="$1"
+  if ping -c1 $target &>/dev/null; then
+    :
+  else
+    allTimeBanner
+    echo -e "${redColour}╭───────────────────────────────╮${endColour}"
+    sleep 0.05
+    echo -e "${redColour}│ Specified Target Doesnt Exist │${endColour}"
+    sleep 0.05
+    echo -e "${redColour}╰───────────────────────────────╯${endColour}\n"
+    exit 1
+  fi
+}
+
+#-------------------#
+# Regex TARGET Validation #
+#-------------------#
+
+regexTargetValidation(){
+  target="${1:-scanme.nmap.org}"
+  targetRegex='^.*\.[A-Za-z]+\..*$'
+  if [[ "$target" =~ $targetRegex ]]; then
+    webTargetValidation "$target"
+  else
+    allTimeBanner
+    echo -e "${redColour}╭──────────────────────╮${endColour}"
+    sleep 0.05
+    echo -e "${redColour}│ Invalid Target REGEX │${endColour}"
+    sleep 0.05
+    echo -e "${redColour}╰──────────────────────╯${endColour}"
+    sleep 0.05
+    echo -e "${yellowColour}┌──────────────────┐${endColour}"
+    sleep 0.05
+    echo -e "${yellowColour}│${endColour}  ${whiteColour}Target Example${endColour}  ${yellowColour}│${endColour}"
+    sleep 0.05
+    echo -e "${yellowColour}├──────────────────┤${endColour}"
+    sleep 0.05
+    echo -e "${yellowColour}│${endColour} ${whiteColour}www.google.com${endColour} ${yellowColour}  │${endColour}"
+    sleep 0.05
+    echo -e "${yellowColour}└──────────────────┘\n${endColour}"
+    exit 1
+  fi
+}
+
+#-----------------------------#
+# Target Verification Message #
+#-----------------------------#
+
+verificatedMessage(){
+  if [[ $# -eq 0 ]]; then
+    allTimeBanner
+    echo -e "${pinkColour}┌┐${endColour}"
+    sleep 0.05
+    echo -e "${pinkColour}││${endColour} ${yellowColour}Target:${endColour} ${whiteColour}$target${endColour}" 
+    sleep 0.05
+    echo -e "${pinkColour}││${endColour} ${yellowColour}Module:${endColour} ${whiteColour}$module${endColour}" 
+    sleep 0.05
+    echo -e "${pinkColour}││${endColour} ${yellowColour}Verbose:${endColour} ${whiteColour}$verbose${endColour}" 
+    sleep 0.05
+    echo -e "${pinkColour}└┘${endColour}"
+  fi
+}
+
+#---------------------------#
+# If there are no arguments #
+#---------------------------#
+
+[[ $# -lt 1 ]] && allTimeBanner && helpPanel && exit 1
+
+#------------------------------------#
+# WHILE Arguments Are More Than None #
+#------------------------------------#
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -h|--help) allTimeBanner && helpPanel;shift;;
+    -t|--target) regexTargetValidation "$2"; shift;;
+    -m|--module)
+        case "${2:-"all"}" in
+          port|ip|web_status|all) module="$3";;
+          *) 
+              allTimeBanner
+              echo -e "${redColour}╭────────────────╮${endColour}"
+              sleep 0.05
+              echo -e "${redColour}│ Invalid Module │${endColour}"
+              sleep 0.05
+              echo -e "${redColour}╰────────────────╯${endColour}\n"
+              exit 1
+            ;;
+        esac
+      ;;
+    *)
+        allTimeBanner
+        echo -e "${redColour}╭───────────────────────────────────────╮${endColour}"
+        sleep 0.05
+        echo -e "${redColour}│ You Got One Or More Invalid Arguments │${endColour}"
+        sleep 0.05
+        echo -e "${redColour}╰───────────────────────────────────────╯${endColour}\n"
+        exit 1
+      ;;
+  esac
+  shift
+done
+
+#--------------#
+# Info Message #
+#--------------#
+
+verificatedMessage
