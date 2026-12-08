@@ -28,9 +28,9 @@ ctrl_c(){
 }
 trap ctrl_c SIGINT
 
-#------------------#
-# Global Variables #
-#------------------#
+#-------------------#
+# Message Variables #
+#-------------------#
 
 target="scanme.nmap.org"
 module="all"
@@ -86,9 +86,13 @@ helpPanel(){
   echo -e "${yellowColour}├──────────────┴─────────────────────────────────────────┐${endColour}"
   sleep 0.05
   echo -e "${yellowColour}│${endColour} ${blueColour}[ -h or --help ]${endColour} ${whiteColour}Helps you get the help panel${endColour} ${yellowColour}         │${endColour}"
+  sleep 0.05
   echo -e "${yellowColour}│${endColour} ${lighterblueColour}[ -t or --target ]${endColour} ${whiteColour}Helps you select a target${endColour} ${yellowColour}          │${endColour}"
+  sleep 0.05
   echo -e "${yellowColour}│${endColour} ${blueColour}[ -m or --module ]${endColour} ${whiteColour}Helps you select a module${endColour} ${yellowColour}          │${endColour}"
+  sleep 0.05
   echo -e "${yellowColour}│${endColour} ${blueColour}[ -v or --verbose ]${endColour} ${whiteColour}Helps you change verbose to true${endColour} ${yellowColour}  │${endColour}"
+  sleep 0.05
   echo -e "${yellowColour}│${endColour} ${lighterblueColour}[ -lsm or --list-modules ]${endColour} ${whiteColour}Helps you list all modules${endColour} ${yellowColour} │${endColour}"
   sleep 0.05
   echo -e "${yellowColour}└────────────────────────────────────────────────────────┘${endColour}"
@@ -103,7 +107,7 @@ helpPanel(){
   echo -e "${yellowColour}│ ${whiteColour}USAGE: ./predator.sh --target www.google.com --module all${endColour} ${yellowColour}│${endColour}"
   sleep 0.05
   echo -e "${yellowColour}└───────────────────────────────────────────────────────────┘\n${endColour}"
-  exit 0
+  tput cnorm; exit 0
 }
 
 #------------------#
@@ -148,7 +152,7 @@ webTargetValidation(){
     echo -e "${redColour}│ Specified Target Doesn't Exist │${endColour}"
     sleep 0.05
     echo -e "${redColour}╰────────────────────────────────╯${endColour}\n"
-    exit 1
+    tput cnorm; exit 1
   fi
 }
 
@@ -178,7 +182,7 @@ regexTargetValidation(){
     echo -e "${yellowColour}│${endColour} ${whiteColour}www.google.com${endColour} ${yellowColour}  │${endColour}"
     sleep 0.05
     echo -e "${yellowColour}└──────────────────┘\n${endColour}"
-    exit 1
+    tput cnorm; exit 1
   fi
 }
 
@@ -186,6 +190,7 @@ regexTargetValidation(){
 # If there are no arguments #
 #---------------------------#
 
+tput civis
 [[ $# -lt 1 ]] && allTimeBanner && { 
   echo -e "${redColour}╭─────────────────────────────────╮${endColour}"
   sleep 0.05
@@ -199,6 +204,7 @@ regexTargetValidation(){
 # WHILE Arguments Are More Than None #
 #------------------------------------#
 
+tput civis
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -h|--help) allTimeBanner && helpPanel;shift;;
@@ -265,81 +271,81 @@ destroyerMessage(){
 
 
 echo -e "${purpleColour}  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⣤⣤⣤⣤⢖⣶⣶⠶⣤⣤⣤⣀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⣿⡟⠻⠛⠉⠛⠛⠙⠝⠋⠙⢿⣍⣯⣿⡷⣶⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⠿⡽⣥⢏⡏⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⢿⣷⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⠀⢀⠼⠃⠀⢹⣧⠀⢳⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣷⣤⡀⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⡠⠫⢶⠀⠀⠀⢻⡧⠰⠉⣷⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠛⢿⣿⣷⡀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⣠⠎⠁⠀⠀⠀⠀⣀⣸⣏⠀⠀⢹⢷⠄⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀⠒⢄⠀⢀⠞⠁⠀⠈⣿⣿⣿⣦⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠎⠀⠀⠈⠀⣠⣾⠟⠛⠛⠉⠑⢮⡁⡿⠀⠀⠀⠀⠀⠀⠀⢀⣼⣿⣿⣿⣾⣷⣧⣄⡀⠀⠀⢹⣿⣿⣿⣷⡀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⢀⠆⢀⠀⢀⡴⠋⠀⣠⡄⢠⡀⠀⠀⠙⡇⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣄⠀⢿⣿⣿⣿⣷⡀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⡸⠀⡸⠀⡼⠀⠀⠀⣻⡏⠀⣾⡇⠀⢀⠇⠀⢤⣶⣤⡈⢦⡀⠼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠈⣿⣿⣿⣿⣇⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⢰⣇⢠⠇⠀⡇⠀⠀⠀⡿⡧⡽⡟⡆⢠⠞⠀⣼⣿⣿⣿⣿⡄⠹⣄⣈⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⡀⣿⣿⣿⣿⣿⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⣼⣿⠏⠀⢠⣇⣀⠀⣘⣤⢤⣧⣴⠖⠋⠀⢀⣿⣿⣿⣿⣿⣿⠀⣿⡏⢀⠈⠻⢿⣿⣿⣿⣿⣿⣿⣿⡇⢸⣿⣿⣿⣿"
-sleep 0.02
+sleep 0.03
 echo -e "⠀ ⢿⣿⠀⠀⠖⣛⣹⠛⠛⠛⠋⠀  ⢀⡢⠀⢸⣿⣿⣿⣿⣿⣿⣷⠘⣇⠀⠁⠠⠤⢅⡀⠉⣉⣛⣋⡉⢀⣿⣿⣿⣿⣿"
-sleep 0.02
+sleep 0.03
 echo -e "⠀ ⢿⡏ ⠀⠀⠈⠀⠀⠀⠀⠐⠒⠋⠉⠀⠀⠀⠀⢿⡿⠻⣿⣿⣿⠇⡈⣄⠀⠀    ⠀⠀⠈⠑⠾⠿⣿⣿⣿⣿⡟⣿⣿"
-sleep 0.02
+sleep 0.03
 echo -e "⠀  ⣿⠃  ⠀⠀⠀⠀⠱⡀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠚⠁⠀⡈⠛⡅⠀⡇⢸⣟⠂⠀⠀⠀⠀⠀⠀⠀⠋⠛⢋⣼⣿⣿⣿"
-sleep 0.02
+sleep 0.03
 echo -e "⠀ ⡼⠃⠀⠀⠀⠀⠀⠔⠁⠀⠀⠀  ⠀⠐⡏⠀⠀⠀⠀⡇⠀⠀⣧⠀⢢⠀⢱⠸⣿⣯⣠⠀⠀⠀ ⠀⠀⣀⣴⣠⣺⣿⣿⣿⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⢠⠃⢀⣀⠤⠐⢉⣩⣉⠁⠀⠀⠀⠀⡜⢀⣄⣀⠦⡘⠛⢂⠜⠛⢧⠞⠳⢘⡀⢹⣿⣷⠀⠀⢀⡀⣊⡁⠈⠙⣿⣿⣿⣿⣿⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⣸⠐⢁⣴⢶⣶⣿⣿⣿⣿⣄⠉⢆⠀⣑⡜⠉⣟⣀⣤⣀⣤⠦⠤⢼⣅⣨⢸⢸⣿⣿⣿⣇⣠⣤⣿⣥⣾⣷⣶⣌⠉⠙⢻⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠙⠷⣾⠣⣿⣿⡿⢿⣿⢻⣿⣷⡜⠀⡛⢿⣾⡟⠁⠀⠀⠀⠀⠀⠀⠀⠉⠑⠙⣶⠙⣿⣿⣏⣿⠟⣿⣿⣿⣿⣿⣧⠀⢸⡇⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⢳⣿⣿⡆⠘⣿⢨⣿⣿⡗⢰⠿⠶⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣹⢉⣹⣿⣿⡿⢰⣿⡇⣼⣿⣿⡿⠀⢴⠅⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⢳⡀⠀⠘⣿⠘⣿⣿⣿⠸⡀⣠⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⠖⢊⡝⡿⠃⢸⣿⠀⣿⣿⣿⣷⡆⡇⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠈⣧⠀⢸⣿⠀⣿⣷⢻⣻⣾⡷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠒⠚⠋⠁⠀⣿⡇⢠⣿⣿⣿⡿⠀⣇⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⣸⠀⢨⣿⡇⣽⣿⠟⣷⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⠁⢸⣿⣿⣿⠇⢀⡎⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⡀⢸⠀⠀⣿⡏⣿⡿⠷⠻⣽⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⣾⣿⣿⠟⠀⣿⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⢼⣼⡆⢀⡙⢷⣿⣷⡞⣾⣻⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⡏⠐⣿⡟⠁⠀⣼⡿⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠸⣿⡇⠀⠘⢾⣿⣯⠗⢿⣻⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⠃⠀⣿⣷⣾⣿⡿⠃⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠈⣏⠂⠀⠀⠹⢷⣿⠿⣿⣧⡤⢶⢲⣦⣤⠤⢤⡠⢄⣀⣀⣤⢤⡦⡴⡆⠀⣿⡃⠄⢀⣻⣿⣿⠁⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠸⣖⠀⠀⠀⢀⠉⡀⢈⠀⢻⡉⢹⠁⡷⠀⠸⠀⠘⡀⢻⡄⢸⣇⣿⡅⢀⣿⠋⠀⠸⣿⣿⠇⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⣦⣆⠀⠀⠈⠐⠄⠘⠉⠉⢻⠞⠒⣾⠲⡴⠒⠾⠓⢺⠙⠉⡿⣿⣶⣾⡿⠂⠀⠐⣿⡿⠀⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⠈⠙⢆⠀⠀⠀⠀⡀⠀⠀⠘⠀⠀⠈⠀⠇⠀⢘⠀⠚⠀⠀⠇⢻⣿⣿⡧⠀⠀⠀⣿⡇⠀⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣷⡄⠀⠀⠁⠐⠶⠆⠐⠀⠀⠀⠒⣀⣠⣆⣀⠀⢤⣠⣾⡿⠉⠀⠀⣀⣠⡟⠀⠀⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⢆⡀⠀⠀⠀⠀⠀⠀⠀⠀⠊⠙⢿⣿⣿⡿⠿⡿⣯⣶⠆⢠⠌⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠻⢷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡠⠖⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀"
-sleep 0.02
+sleep 0.03
 echo -e "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠓⠛⠒⠒⠖⠛⠛⠛⠛⠛⠛⠛⠛⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀${endColour}\n"
+sleep 0.5
 }
 
-#--------------#
-# Info Message #
-#--------------#
+#-----------------#
+# WARNING MESSAGE #
+#-----------------#
 
-verificatedMessage
-
+warningMessage(){
   echo -e "${redColour}╭─────────────────────────────────────╮${endColour}"
   sleep 0.05
-  echo -e "${redColour}│ WARNING - BIG EXFLITRATION DETECTED │${endColour}"
+  echo -e "${redColour}│ WARNING - BIG EXFILTRATION DETECTED │${endColour}"
   sleep 0.05
   echo -e "${redColour}╰─────────────────────────────────────╯${endColour}\n"
 
@@ -355,6 +361,55 @@ verificatedMessage
   echo -e "${yellowColour}│ PRESS ENTER TO CONTINUE │${endColour}"
   sleep 0.05
   echo -e "${yellowColour}╰─────────────────────────╯${endColour}\n" && read LetsDoThisYall
-  tput cnorm
+}
 
+#--------------#
+# Info Message #
+#--------------#
+
+verificatedMessage
+warningMessage
 destroyerMessage
+
+#-----------------#
+# Logic Variables #
+#-----------------#
+
+servicesPorts="ftp:21,ssh:22,telnet:23,smtp:25,dns:53,http:80,pop3:110,imap:143,https:443,mysql:3306"
+
+#--------------#
+# Port Scanner #
+#--------------#
+
+portScanner(){
+  echo -e "${yellowColour}╭─────────────────────╮${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│ Scanner Information │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}╰─────────────────────╯${endColour}\n"
+
+  IFS=',' read -ra servicesArray <<< $servicesPorts
+
+  echo -e "${pinkColour}┌┐${endColour}"
+  sleep 0.05
+  for services in ${servicesArray[@]}; do
+    IFS=':' read -r services ports <<< $services
+    if timeout 1 bash -c "echo > /dev/tcp/$target/$ports" &>/dev/null; then
+      echo -e "${pinkColour}││${endColour} ${yellowColour}Service:${endColour} ${whiteColour}$services${endColour} ${yellowColour}PORT:${endColour} ${whiteColour}$ports${endColour} ${lighterblueColour}->${endColour} ${greenColour}OPEN${endColour}"
+    else
+      [[ "$verbose" == "true" ]] && echo -e "${pinkColour}││${endColour} ${yellowColour}Service:${endColour} ${whiteColour}$services${endColour} ${yellowColour}PORT:${endColour} ${whiteColour}$ports${endColour} ${lighterblueColour}->${endColour} ${redColour}CLOSED${endColour}"
+    fi
+  done; wait
+  echo -e "${pinkColour}└┘${endColour}\n"
+  sleep 0.5
+}
+
+#-------#
+# Logic #
+#-------#
+
+tput civis
+case "$module" in
+  ports|all) portScanner;;
+esac
+tput cnorm
