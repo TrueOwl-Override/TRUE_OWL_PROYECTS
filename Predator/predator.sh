@@ -133,7 +133,7 @@ listAllModules(){
   echo -e "${yellowColour}│${endColour} ${blueColour}>${endColour} all ${yellowColour}        │${endColour}"
   sleep 0.05
   echo -e "${yellowColour}└───────────────┘\n${endColour}"
-  exit 0
+  tput cnorm; exit 0
 
 }
 
@@ -220,7 +220,7 @@ while [[ $# -gt 0 ]]; do
               echo -e "${redColour}│ Invalid Module │${endColour}"
               sleep 0.05
               echo -e "${redColour}╰────────────────╯${endColour}\n"
-              exit 1
+              tput cnorm; exit 1
             ;;
         esac
         shift
@@ -233,7 +233,7 @@ while [[ $# -gt 0 ]]; do
         echo -e "${redColour}│ You Got One Or More Invalid Arguments │${endColour}"
         sleep 0.05
         echo -e "${redColour}╰───────────────────────────────────────╯${endColour}\n"
-        exit 1
+        tput cnorm; exit 1
       ;;
   esac
   shift
@@ -404,12 +404,87 @@ portScanner(){
   sleep 0.5
 }
 
-#-------#
-# Logic #
-#-------#
+#------------#
+# IP Scanner #
+#------------#
+
+ipScanner(){
+  validIP_Regex='^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$'
+
+  echo -e "${yellowColour}╭─────────────────────╮${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│ IP Scan Information │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}╰─────────────────────╯${endColour}\n"
+
+  echo -e "${pinkColour}┌┐${endColour}"
+  dig +short "$target" 2>/dev/null | sort | while read -r ip; do
+    if [[ "$ip" =~ $validIP_Regex ]]; then
+      echo -e "${pinkColour}││${endColour} ${greenColour}IP ADDRESS FOUND${endColour} ${blueColour}-${endColour} ${whiteColour}$ip${endColour}"
+    else 
+      [[ "$verbose" == "true" ]] && echo -e "${pinkColour}││${endColour} ${redColour}INVALID IP ADDRESS FOUND${endColour} ${blueColour}-${endColour} ${whiteColour}$ip${endColour}"
+    fi
+  done
+  echo -e "${pinkColour}└┘${endColour}\n"
+  sleep 1
+}
+
+#--------------------#
+# Web Status Scanner #
+#--------------------#
+
+webStatusScanner(){
+  echo -e "${yellowColour}╭──────────────────────╮${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│ Web Scan Information │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}╰──────────────────────╯${endColour}\n"
+
+  echo -e "${pinkColour}┌┐${endColour}"
+  if [[ "$verbose" == "true" ]]; then
+    curl -s -I $target 2>/dev/null | fold -w 80 | while read -r line; do echo -e "${pinkColour}││${endColour} ${whiteColour}$line${endColour}" ; done
+  else
+    code=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 3 "http://$target")
+    echo -e "${pinkColour}││${endColour} ${lighterblueColour}Status Code:${endColour} ${whiteColour}$code${endColour}"
+  fi
+  echo -e "${pinkColour}└┘${endColour}\n"
+  sleep 1
+}
+
+#---------#
+# Fuzzing #
+#---------#
+
+fuzzScanner(){
+  echo -e "${yellowColour}╭─────────────────────╮${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}│ Fuzzing Information │${endColour}"
+  sleep 0.05
+  echo -e "${yellowColour}╰─────────────────────╯${endColour}\n"
+
+  echo -e "${pinkColour}┌┐${endColour}"
+  while read -r line; do
+    code=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 3 "http://$target/$line")
+    if [[ $code -eq 200 ]]; then
+      echo -e "${pinkColour}││${endColour} ${greenColour}Subdomain Found ($code):${endColour} ${yellowColour}$target${endColour}${lighterblueColour}/${endColour}${whiteColour}$line${endColour}"
+    else
+      echo -e "${pinkColour}││${endColour} ${redColour}Unexistant Subdomain ($code):${endColour} ${yellowColour}$target${endColour}${blueColour}/${endColour}${whiteColour}$line${endColour}"
+    fi
+  done < wordlist.txt
+  echo -e "${pinkColour}└┘${endColour}\n"
+
+  sleep 1
+}
+
+#----------------------#
+# Logic Case Scenarios #
+#----------------------#
 
 tput civis
 case "$module" in
-  ports|all) portScanner;;
+  ports|all) portScanner;;&
+  ip|all) ipScanner;;&
+  web_status|all) webStatusScanner;;&
+  fuzz|all) fuzzScanner;;
 esac
 tput cnorm
